@@ -1,5 +1,6 @@
 """Checks on the built site. Run `sh tools/build.sh` first."""
 import html
+import subprocess
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,6 +11,25 @@ SITE_URL = "https://rayofsunshine98.github.io"
 
 MENU = ["/research/", "/experience/", "/publications/", "/talks/", "/awards/",
         "/journey/", "/hobbies/"]
+PAGES = ["/"] + MENU[:5]
+
+# Old blocks that may be missing from the new site, keyed by a normalized
+# substring of the old block.
+ALLOWED_CHANGES = {
+    "iamacodingemthusiast": "typos fixed: 'emthusiast', 'meet'",
+    "draftsummary": "visible draft note removed",
+    "journalmanuscriptinpreparation": "LSTM paper is now published",
+    "configurationoverarchitecturedeeplearningmodels": "LSTM entry: published, new title",
+    "6publications": "statistics strip dropped",
+    "6conferencetalks": "statistics strip dropped",
+    "5yearsinpractice": "statistics strip dropped",
+    "3countriesworked": "statistics strip dropped",
+    "edmontonalbertacanada": "location is shown in the sidebar",
+    "professionalpractice": "replaced by the Work heading",
+    "conferencepapers": "replaced by the Publications page title",
+    "selectedpresentations": "replaced by the Talks page title",
+    "awardsservice": "split into Awards and Volunteer",
+}
 
 
 def page(url):
@@ -74,6 +94,76 @@ class Scaffold(unittest.TestCase):
                     self.assertNotIn(bad, body, f"{bad} in {f}")
         self.assertNotIn("mathjax", home)
         self.assertNotIn("feed.xml", home)
+
+
+class _OldBlocks(HTMLParser):
+    """Text of each content block inside <main> of the old page."""
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []  # [tag, wanted, parts, has_h4]
+        self.blocks = []
+        self.in_main = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+        if not self.in_main or tag not in ("h3", "h4", "li", "p", "span"):
+            return
+        classes = (dict(attrs).get("class") or "").split()
+        if tag == "span":
+            wanted = bool({"card-tag", "tl-when"} & set(classes))
+        else:
+            wanted = "kicker" not in classes
+        if tag == "h4":
+            for entry in self.stack:
+                entry[3] = True
+        self.stack.append([tag, wanted, [], False])
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if not self.in_main or not self.stack or self.stack[-1][0] != tag:
+            return
+        name, wanted, parts, has_h4 = self.stack.pop()
+        if wanted and not (name == "li" and has_h4):
+            self.blocks.append("".join(parts))
+
+    def handle_data(self, data):
+        for entry in self.stack:
+            entry[2].append(data)
+
+
+class Content(unittest.TestCase):
+    def test_old_content_carried_over(self):
+        old = subprocess.check_output(
+            ["git", "show", "25ab75e:index.html"], cwd=ROOT, text=True)
+        parser = _OldBlocks()
+        parser.feed(old)
+        self.assertGreater(len(parser.blocks), 150, "old page not parsed")
+        site = "".join(text(u) for u in PAGES)
+        missing = [
+            " ".join(b.split()) for b in parser.blocks
+            if norm(b) not in site
+            and not any(key in norm(b) for key in ALLOWED_CHANGES)
+        ]
+        self.assertEqual(missing, [])
+
+    def test_content_on_the_right_page(self):
+        for url, s in [("/", "M.Eng. Civil Engineering"), ("/research/", "Beaver dam"),
+                       ("/experience/", "BGC Engineering"), ("/experience/", "VP Communications"),
+                       ("/publications/", "Critical State Line"), ("/talks/", "Upperbound 2024"),
+                       ("/awards/", "Falling Walls Lab")]:
+            self.assertIn(norm(s), text(url), f"{s} on {url}")
+
+    def test_lstm_published_and_typos_fixed(self):
+        for url in ["/research/", "/publications/"]:
+            self.assertIn("researchgate.net/publication/417857049", page(url))
+            self.assertIn(norm("Published"), text(url))
+        everything = "".join(text(u) for u in PAGES)
+        for bad in ["emthusiast", "manuscript in preparation", "Manuscript in review",
+                    "Draft summary", "Snowmelt-Dominated Headwater Watersheds of"]:
+            self.assertNotIn(norm(bad), everything)
 
 
 if __name__ == "__main__":
