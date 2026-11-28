@@ -1,0 +1,19 @@
+# One block per hobby. Photo files live in images/hobbies/.
+- title: "Hobby 1"
+  text: "Description to come."
+  photos:
+    - file: placeholder-1.jpg
+      caption: "Photo placeholder 1"
+    - file: placeholder-2.jpg
+      caption: "Photo placeholder 2"
+    - file: placeholder-3.jpg
+      caption: "Photo placeholder 3"
+- title: "Hobby 2"
+  text: "Description to come."
+  photos:
+    - file: placeholder-4.jpg
+      caption: "Photo placeholder 4"
+    - file: placeholder-5.jpg
+      caption: "Photo placeholder 5"
+    - file: placeholder-6.jpg
+      caption: "Photo placeholder 6"

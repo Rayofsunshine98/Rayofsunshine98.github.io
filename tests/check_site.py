@@ -4,6 +4,7 @@ import subprocess
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
@@ -11,7 +12,7 @@ SITE_URL = "https://rayofsunshine98.github.io"
 
 MENU = ["/research/", "/experience/", "/publications/", "/talks/", "/awards/",
         "/journey/", "/hobbies/"]
-PAGES = ["/"] + MENU[:5]
+PAGES = ["/"] + MENU
 
 # Old blocks that may be missing from the new site, keyed by a normalized
 # substring of the old block.
@@ -174,6 +175,50 @@ class Banner(unittest.TestCase):
             self.assertLess(body.index('class="masthead"'),
                             body.index('class="site-banner"'), url)
         self.assertTrue((SITE / "images/banner.jpg").is_file())
+
+
+class _Refs(HTMLParser):
+    """Every href and src on a page, and every image source."""
+
+    def __init__(self):
+        super().__init__()
+        self.refs = []
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.refs += [attrs[k] for k in ("href", "src") if attrs.get(k)]
+        if tag == "img":
+            self.images.append(attrs.get("src") or "")
+
+
+def refs(url):
+    parser = _Refs()
+    parser.feed(page(url))
+    return parser
+
+
+class Galleries(unittest.TestCase):
+    def test_galleries(self):
+        for url, folder, count in [("/journey/", "journey", 4), ("/hobbies/", "hobbies", 6)]:
+            found = [s for s in refs(url).images if f"/images/{folder}/" in s]
+            self.assertEqual(len(found), count, url)
+        self.assertIn(norm("My Academic Journey"), text("/journey/"))
+
+    def test_internal_links_and_images_resolve(self):
+        broken = []
+        for url in PAGES:
+            for ref in refs(url).refs:
+                if ref.startswith(SITE_URL):
+                    ref = ref[len(SITE_URL):] or "/"
+                if not ref.startswith("/") or ref.startswith("//"):
+                    continue
+                target = SITE / unquote(urlsplit(ref).path).lstrip("/")
+                if target.is_dir():
+                    target = target / "index.html"
+                if not target.is_file():
+                    broken.append((url, ref))
+        self.assertEqual(broken, [])
 
 
 if __name__ == "__main__":

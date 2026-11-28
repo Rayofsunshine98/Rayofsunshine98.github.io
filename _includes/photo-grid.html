@@ -1,0 +1,12 @@
+{% include base_path %}
+{% if include.photos and include.photos.size > 0 %}
+<div class="photo-grid">
+{% for photo in include.photos %}
+{% capture src %}{{ base_path }}/images/{{ include.folder }}/{{ photo.file }}{% endcapture %}
+<figure>
+<a href="{{ src }}"><img src="{{ src }}" alt="{{ photo.caption | escape }}" loading="lazy"></a>
+<figcaption>{% if photo.date %}<strong>{{ photo.date }}</strong> · {% endif %}{{ photo.caption }}</figcaption>
+</figure>
+{% endfor %}
+</div>
+{% endif %}

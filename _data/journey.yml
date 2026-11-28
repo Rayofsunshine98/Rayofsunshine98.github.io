@@ -1,0 +1,15 @@
+# Photos on the Journey page, in order. To add one, run
+#   python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/name.jpg
+# then add an entry here.
+- file: placeholder-1.jpg
+  date: "Date"
+  caption: "Photo placeholder 1"
+- file: placeholder-2.jpg
+  date: "Date"
+  caption: "Photo placeholder 2"
+- file: placeholder-3.jpg
+  date: "Date"
+  caption: "Photo placeholder 3"
+- file: placeholder-4.jpg
+  date: "Date"
+  caption: "Photo placeholder 4"

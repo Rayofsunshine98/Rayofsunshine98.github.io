@@ -25,3 +25,27 @@
     padding-top: 1em;
   }
 }
+
+/* Photo grid on the Journey and Hobbies pages */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1em;
+  margin-bottom: 2em;
+
+  figure {
+    display: block;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 0.4em;
+  }
+}
