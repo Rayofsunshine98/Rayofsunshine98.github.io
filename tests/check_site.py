@@ -166,5 +166,15 @@ class Content(unittest.TestCase):
             self.assertNotIn(norm(bad), everything)
 
 
+class Banner(unittest.TestCase):
+    def test_banner_on_every_page(self):
+        for url in PAGES:
+            body = page(url)
+            self.assertEqual(body.count('class="site-banner"'), 1, url)
+            self.assertLess(body.index('class="masthead"'),
+                            body.index('class="site-banner"'), url)
+        self.assertTrue((SITE / "images/banner.jpg").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()
