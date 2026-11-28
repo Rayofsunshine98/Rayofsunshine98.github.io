@@ -1,0 +1,80 @@
+# Site identity
+locale: "en-US"
+title: "Raymond Xu"
+title_separator: "-"
+name: "Raymond Xu"
+description: "Machine learning for geohazards, remote sensing, and water resources"
+url: "https://rayofsunshine98.github.io"
+baseurl: ""
+repository: "Rayofsunshine98/Rayofsunshine98.github.io"
+
+# Sidebar
+author:
+  avatar: "avatar.png"
+  name: "Raymond Xu"
+  bio: "M.Sc. Researcher, University of Alberta"
+  location: "Edmonton"
+  email: "raymond.xu@ualberta.ca"
+  github: "Rayofsunshine98"
+  linkedin: "raymond-x-30591a17b"
+  cv: "/assets/Raymond_Xu_CV.pdf"
+
+include:
+  - _pages
+exclude:
+  - profile
+  - docs
+  - tests
+  - tools
+  - README.md
+  - LICENSE
+  - LICENSE-academicpages
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+plugins:
+  - jekyll-sitemap
+
+atom_feed:
+  hide: true
+analytics:
+  provider: false
+comments:
+  provider: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+
+# Build settings, as in the Academic Pages template
+encoding: "utf-8"
+future: true
+markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+markdown: kramdown
+highlighter: rouge
+lsi: false
+excerpt_separator: "\n\n"
+incremental: false
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+sass:
+  sass_dir: _sass
+  style: compressed
+permalink: /:categories/:title/
+timezone: Etc/UTC
+compress_html:
+  clippings: all
+  ignore:
+    envs: development
