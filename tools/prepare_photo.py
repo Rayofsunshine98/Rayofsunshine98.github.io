@@ -14,6 +14,9 @@ from pathlib import Path
 
 from PIL import Image, ImageCms, ImageOps
 
+# These are the owner's own photos; allow the largest phone cameras (200 MP).
+Image.MAX_IMAGE_PIXELS = 300_000_000
+
 
 def prepare(src: Path, dest: Path, max_px: int = 1600) -> None:
     """Write an upright, resized, metadata-free copy of `src` to `dest`."""

@@ -221,5 +221,16 @@ class Galleries(unittest.TestCase):
         self.assertEqual(broken, [])
 
 
+class Checkout(unittest.TestCase):
+    def test_no_site_source_is_git_ignored(self):
+        """GitHub builds only committed files, so no source may be ignored."""
+        ignored = subprocess.check_output(
+            ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "--",
+             "_data", "_includes", "_layouts", "_pages", "_sass", "assets", "images",
+             "tests", "tools"], cwd=ROOT, text=True).splitlines()
+        junk = (".DS_Store", ".pyc")
+        self.assertEqual([f for f in ignored if not f.endswith(junk)], [])
+
+
 if __name__ == "__main__":
     unittest.main()

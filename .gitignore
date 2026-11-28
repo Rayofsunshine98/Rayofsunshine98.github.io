@@ -4,6 +4,6 @@ _site/
 .sass-cache/
 .jekyll-metadata
 Gemfile.lock
-vendor/
+/vendor/
 .bundle/
 __pycache__/

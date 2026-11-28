@@ -39,6 +39,12 @@ class PreparePhoto(unittest.TestCase):
         self.assertNotIn("xmp", out.info)
         self.assertNotIn("comment", out.info)
 
+    def test_prepare_accepts_a_200_megapixel_class_photo(self):
+        src, dest = self.dir / "huge.jpg", self.dir / "huge-out.jpg"
+        Image.new("L", (14000, 13000), 128).save(src)
+        prepare(src, dest)
+        self.assertEqual(Image.open(dest).size, (1600, 1486))
+
     def test_prepare_does_not_enlarge(self):
         src, dest = self.dir / "small.png", self.dir / "small.jpg"
         Image.new("RGBA", (300, 200), "gray").save(src)
