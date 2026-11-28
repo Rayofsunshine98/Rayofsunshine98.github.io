@@ -1,45 +1,80 @@
 # rayofsunshine98.github.io
 
-Personal research portfolio for **Raymond Xu** — machine learning for geohazards,
-remote sensing, and water resources.
+Personal research portfolio for **Raymond Xu**: machine learning for geohazards,
+remote sensing, and water resources. Built with Jekyll on the
+[Academic Pages](https://academicpages.github.io/) theme and served by GitHub Pages.
 
-Static HTML/CSS/JS. No build step, no dependencies, no tracking.
-
-## Files
+## Where things are
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The whole page — all content lives here |
-| `styles.css` | Design tokens, layout, light/dark themes, print styles |
-| `script.js` | Theme toggle, sticky nav, section highlight, scroll reveal |
-| `assets/` | Photo and CV PDF |
-| `.nojekyll` | Tells GitHub Pages to serve files as-is |
-| `profile/README.md` | Markdown version of the introduction (not used by the web page) |
+| `_pages/` | Page text: `about.md` (home), `research.md`, `experience.md`, `publications.md`, `talks.md`, `awards.md`, `journey.md`, `hobbies.md` |
+| `_config.yml` | Name, sidebar details and links |
+| `_data/navigation.yml` | Top menu |
+| `_data/journey.yml`, `_data/hobbies.yml` | Photo lists |
+| `images/` | Headshot, banner and gallery photos |
+| `assets/Raymond_Xu_CV.pdf` | CV linked in the sidebar |
+| `_sass/_custom.scss` | Banner, sidebar and photo grid styles |
+| `_includes/`, `_layouts/`, `_sass/`, `assets/` | Theme files |
+| `profile/README.md` | Markdown version of the introduction (not part of the website) |
+| `tools/`, `tests/` | Build, preview, photo preparation and checks |
+
+Everything in this repository is public, including files left out of the website.
+
+## Common changes
+
+**Add a research project:** in `_pages/research.md`, copy an existing block from
+its `##` heading to the next one and edit it.
+
+**Add a publication or talk:** add a line to `_pages/publications.md` or
+`_pages/talks.md`.
+
+**Add a photo:** prepare it first. This turns it upright, shrinks it and removes
+location and other metadata. Never commit a photo straight from a camera or phone.
+
+```bash
+python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/field-2026.jpg
+```
+
+Then add an entry to `_data/journey.yml` or `_data/hobbies.yml`. The tool needs
+Pillow (`pip install pillow`). Convert iPhone `.heic` files first:
+`sips -s format jpeg photo.heic --out photo.jpg`.
+
+**Replace the headshot or banner:** prepare your photo to a temporary `.jpg`, then
+save it over `images/banner.jpg` (a wide photo; the top and bottom are cropped).
+For the headshot, use a square photo, save it as `images/avatar.jpg` and set
+`avatar: avatar.jpg` in `_config.yml`.
+
+**Replace placeholders:** the headshot, banner, Journey and Hobbies photos and
+text are all placeholders until you change them.
+
+## Preview and check
+
+Docker must be running. The first build downloads Ruby and the site's packages.
+
+```bash
+sh tools/preview.sh          # http://localhost:4000, Ctrl+C to stop
+sh tools/build.sh            # build into _site/
+python3 tests/check_site.py  # check the built site (build first, after any preview)
+python3 tests/test_prepare_photo.py
+```
+
+Restart the preview after editing `_config.yml`. Some editors' changes are not
+picked up inside Docker; restart the preview if a change does not appear.
+
+`tests/check_site.py` compares the site with the original one-page version and
+expects the placeholder photo counts. Update it when you deliberately remove or
+reword that content.
 
 ## Publishing
 
-This repo is named after the GitHub account, so Pages serves it at the root URL.
+GitHub Pages builds the `main` branch, folder `/`, at
+<https://rayofsunshine98.github.io/>. Merging into `main` and pushing publishes
+the site within a few minutes.
 
-1. Create a repo on GitHub named exactly `Rayofsunshine98.github.io` (public).
-2. Push `main`.
-3. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Live at <https://rayofsunshine98.github.io/> within a minute or two.
+## Credits
 
-## Before publishing
-
-- [ ] Add a headshot as `assets/raymond.jpg`, then swap the `<div class="avatar">` block in `index.html` for the `<img>` shown in the comment directly above it.
-- [ ] Copy the CV PDF to `assets/Raymond_Xu_CV.pdf` (the hero and nav both link to it).
-- [ ] Replace the placeholder text on the **Bayesian rock scour** card with the real project details.
-
-## Local preview
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-## Custom domain later
-
-Add a `CNAME` file containing the bare domain (e.g. `raymondxu.ca`), point a DNS
-`ALIAS`/`A` record at GitHub Pages, and set the domain under Settings → Pages.
+Theme: [Academic Pages](https://github.com/academicpages/academicpages.github.io),
+based on [Minimal Mistakes](https://mademistakes.com/work/minimal-mistakes-jekyll-theme/)
+by Michael Rose (MIT licence, see `LICENSE-academicpages`). Layout files were taken
+from [iinemo/iinemo.github.io](https://github.com/IINemo/iinemo.github.io).

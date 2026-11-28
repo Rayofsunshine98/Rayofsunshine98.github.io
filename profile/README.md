@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://rayofsunshine98.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-rayofsunshine98.github.io-1f6f8b?style=flat-square"></a>
-  <a href="https://www.linkedin.com/in/raymond-x"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-raymond--x-0a66c2?style=flat-square&logo=linkedin&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/raymond-x-30591a17b"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-raymond--x-0a66c2?style=flat-square&logo=linkedin&logoColor=white"></a>
   <a href="mailto:raymond.xu@ualberta.ca"><img alt="Email" src="https://img.shields.io/badge/Email-raymond.xu%40ualberta.ca-b5622f?style=flat-square"></a>
 </p>
 
@@ -33,7 +33,7 @@ Mitacs Accelerate project with BGC Engineering.
 | **Beaver dam & pond detection** | Ponded water washes out rail track; operators rely on helicopter overflights | Deep learning on optical satellite imagery + pond-extent change monitoring and hazard classification | Ongoing, with CN and CPKC |
 | **Bayesian rock scour calibration** | Scour parameters can't be measured directly and are only weakly identified by observations | Bayesian inference for parameter estimation, with an ML surrogate standing in for the expensive forward model so posterior sampling is tractable | Collaborative |
 | **Wildfire occurrence prediction** | Badly imbalanced, spatially structured classification where the metric silently picks the winner | Comparison and systematic performance evaluation of ML algorithms for Alberta wildfire occurrence | Presented at Upperbound 2024 |
-| **LSTM streamflow forecasting** | How much of rainfall–runoff performance is architecture, and how much is configuration? | Multi-input LSTMs, ensembles, hybrid LSTM–XGBoost, uncertainty-aware forecasting; log-transform correction, uncertainty decomposition | *Configuration Over Architecture* — manuscript in preparation |
+| **LSTM streamflow forecasting** | How much of rainfall–runoff performance is architecture, and how much is configuration? | Multi-input LSTMs, ensembles, hybrid LSTM–XGBoost, uncertainty-aware forecasting; log-transform correction, uncertainty decomposition | [*Configuration over Architecture*](https://www.researchgate.net/publication/417857049_Configuration_over_Architecture_Deep_Learning_Models_for_Daily_Streamflow_Forecasting_in_Snowmelt-Dominated_Watersheds_of_Southwestern_Alberta) — published |
 | **Cross-lingual knowledge graph** | Decades of geotechnical knowledge locked in unstructured multilingual reports | Open information extraction + expert-in-the-loop verification into a domain knowledge graph | Tailings & Mine Waste 2026 |
 
 ## Toolkit
@@ -51,7 +51,7 @@ Engineering  HEC-RAS · PCSWMM · GeoStudio · SLIDE2/3 · GoldSim · Muk3D
 
 - **Xu, R.**, Macciotta, R., Engelbrecht, J. (2026). *Automating InSAR Data Processing for Slow-moving Landslide Detection Using Machine Learning.* GeoQuebec 2026.
 - **Xu, R.**, Craplewe, K., Vidal, L., Chen, J., Zhang, Z. (2026). *Constructing a Cross-Lingual Knowledge Graph for Tailings and Mine Waste.* Tailings and Mine Waste 2026.
-- **Xu, R.**, Davies, E.G.R., Grover, P. (2026). *Configuration Over Architecture: Deep Learning Models for Daily Streamflow Forecasting in Snowmelt-Dominated Headwater Watersheds.* In preparation.
+- **Xu, R.**, Davies, E.G.R., Grover, P. (2026). [*Configuration over Architecture: Deep Learning Models for Daily Streamflow Forecasting in Snowmelt-Dominated Watersheds of Southwestern Alberta.*](https://www.researchgate.net/publication/417857049_Configuration_over_Architecture_Deep_Learning_Models_for_Daily_Streamflow_Forecasting_in_Snowmelt-Dominated_Watersheds_of_Southwestern_Alberta) Published.
 - **Xu, R.**, Chen, J., Jeong, C.-G., Liu, F. (2025). *Critical State Line Database and Meta-analysis for Tailings Materials.* Tailings and Mine Waste 2025.
 - **Xu, R.**, Morita, L., Khasravian, P., Itani, A. (2025). *Scaled-Down Simulation and Analysis of On-site Robotic Fabrication and Construction.* ISARC 2025.
 - Kidanu, R., **Xu, R.**, Davies, E.G.R., Ilich, N. (2025). *Short-Term Streamflow Forecasts Using Machine Learning: ANN, SVR and Feature Analysis.* CSCE 2025.
