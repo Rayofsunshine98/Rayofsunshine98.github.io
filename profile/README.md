@@ -1,7 +1,7 @@
 <h1 align="center">Raymond Xu</h1>
 
 <p align="center">
-  <b>Machine learning for geohazards, remote sensing, and water resources</b><br>
+  <b>Applied Machine learning Application for Civil Engineering</b><br>
   M.Sc. Civil Engineering (AI/ML focus) · University of Alberta · P.Eng. · PE
 </p>
 

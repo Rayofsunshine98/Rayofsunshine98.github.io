@@ -6,11 +6,11 @@
 .site-banner img {
   display: block;
   width: 100%;
-  height: 280px;
+  height: 336px;
   object-fit: cover;
 
   @media screen and (max-width: 599px) {
-    height: 160px;
+    height: 192px;
   }
 }
 
@@ -23,6 +23,20 @@
     height: auto;
     max-height: calc(100vh - #{$masthead-height});
     padding-top: 1em;
+  }
+}
+
+/* Sidebar: email, CV, GitHub and LinkedIn as one row of icons */
+.author__urls {
+  white-space: nowrap; /* keeps the row together in the small-screen menu */
+
+  .author__icon {
+    display: inline-block;
+    margin-right: 0.5em;
+
+    a {
+      font-size: $type-size-4;
+    }
   }
 }
 
@@ -47,5 +61,28 @@
 
   figcaption {
     margin-top: 0.4em;
+  }
+
+  .photo-description {
+    display: block;
+    margin-top: 0.2em;
+  }
+}
+
+/* Journey page: one photo per row, shown whole and sized to the window */
+.photo-grid--journey {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2em;
+
+  figure {
+    text-align: center;
+  }
+
+  img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 80vh; /* tall photos shrink to fit the window height */
+    margin: 0 auto;
   }
 }

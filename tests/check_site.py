@@ -1,10 +1,13 @@
 """Checks on the built site. Run `sh tools/build.sh` first."""
 import html
+import re
 import subprocess
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
@@ -167,6 +170,61 @@ class Content(unittest.TestCase):
             self.assertNotIn(norm(bad), everything)
 
 
+def content(url):
+    """HTML of the page's own content, without menu and sidebar."""
+    body = page(url).split('class="page__content"', 1)[1]
+    return body.split("</section>", 1)[0]
+
+
+class Resume(unittest.TestCase):
+    def test_publications_split_into_journal_and_conference(self):
+        body = content("/publications/")
+        self.assertIn('id="journal-articles"', body)
+        self.assertIn('id="conference-papers"', body)
+        journal, conference = body.split('id="journal-articles"')[1].split(
+            'id="conference-papers"')
+        for part, titles in [
+                (journal, ["Configuration over Architecture", "SLIDE-H",
+                           "Automated Digital Twin Framework"]),
+                (conference, ["Calibrating Rock Scour Rate Parameters",
+                              "A Progress Update", "Critical State Line",
+                              "Scaled-Down Simulation",
+                              "Short-Term Streamflow Forecasts"])]:
+            self.assertEqual(part.count("<li>"), len(titles))
+            for title in titles:
+                self.assertIn(norm(title), norm(part))
+
+    def test_research_projects_match_resume(self):
+        found = [norm(h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", content("/research/"))]
+        self.assertEqual(found, [norm(h) for h in [
+            "SLIDE: Automated InSAR Screening for Slow-moving Landslide Detection",
+            "Automated Beaver Pond Identification along Railway Corridors",
+            "Bayesian Inference for Rock Scour Parameter Calibration with Machine Learning",
+            "Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting",
+            "Machine Learning Prediction of Wildfire Occurrence in Alberta"]])
+
+    def test_talks_match_resume(self):
+        body = content("/talks/")
+        self.assertEqual(body.count("<li>"), 8)
+        for s in ["79th Canadian Geotechnical Society Conference",
+                  "Geotechnical Connection Conference", "Thomson East-coast Line",
+                  "Penticton", "Upperbound 2024", "Robotics &amp; Intelligent Systems Expo",
+                  "Winter Regime", "Ice-breakup Timing"]:
+            self.assertIn(norm(s), norm(body), s)
+
+
+class Sidebar(unittest.TestCase):
+    def test_links_are_named_icons_without_text(self):
+        body = page("/").split('class="author__urls ', 1)[1].split("</ul>", 1)[0]
+        links = re.findall(r"<a ([^>]*)>(.*?)</a>", body, re.S)
+        names = []
+        for attrs, inner in links:
+            self.assertEqual(re.sub(r"<[^>]+>", "", inner).strip(), "")
+            label = re.search(r'aria-label="([^"]+)"', attrs)
+            names.append(label.group(1) if label else None)
+        self.assertEqual(names, ["Email", "CV", "GitHub", "LinkedIn"])
+
+
 class Banner(unittest.TestCase):
     def test_banner_on_every_page(self):
         for url in PAGES:
@@ -200,10 +258,24 @@ def refs(url):
 
 class Galleries(unittest.TestCase):
     def test_galleries(self):
-        for url, folder, count in [("/journey/", "journey", 4), ("/hobbies/", "hobbies", 6)]:
-            found = [s for s in refs(url).images if f"/images/{folder}/" in s]
-            self.assertEqual(len(found), count, url)
+        found = [s for s in refs("/hobbies/").images if "/images/hobbies/" in s]
+        self.assertEqual(len(found), 6)
         self.assertIn(norm("My Academic Journey"), text("/journey/"))
+
+    def test_journey_lists_every_photo_in_the_folder(self):
+        data = (ROOT / "_data/journey.yml").read_text(encoding="utf-8")
+        listed = re.findall(r"^- file: (\S+)", data, re.M)
+        on_disk = sorted(p.name for p in (ROOT / "images/journey").glob("*.jpg"))
+        self.assertEqual(sorted(listed), on_disk)
+        shown = [s.rsplit("/", 1)[1] for s in refs("/journey/").images
+                 if "/images/journey/" in s]
+        self.assertEqual(shown, listed)
+        self.assertEqual(len(re.findall(r"^  description:", data, re.M)), len(listed))
+
+    def test_empty_photo_fields_leave_no_stray_marks(self):
+        body = page("/journey/")
+        self.assertNotIn("<strong></strong>", body)
+        self.assertNotIn('<span class="photo-description"></span>', body)
 
     def test_internal_links_and_images_resolve(self):
         broken = []
@@ -219,6 +291,27 @@ class Galleries(unittest.TestCase):
                 if not target.is_file():
                     broken.append((url, ref))
         self.assertEqual(broken, [])
+
+
+class Pictures(unittest.TestCase):
+    def test_tab_icon_and_profile_picture_are_separate_files(self):
+        body = page("/")
+        self.assertIn(f'<link rel="icon" href="{SITE_URL}/images/avatar.png">', body)
+        found = refs("/").images
+        self.assertIn(f"{SITE_URL}/images/profile.jpg", found)
+        self.assertNotIn(f"{SITE_URL}/images/avatar.png", found)
+
+
+class Privacy(unittest.TestCase):
+    def test_photos_carry_no_metadata(self):
+        """Phone photos record where they were taken; none of that is published."""
+        tagged = []
+        for p in sorted((ROOT / "images").rglob("*")):
+            if p.suffix.lower() in {".jpg", ".jpeg", ".png"}:
+                with Image.open(p) as image:
+                    if image.getexif():
+                        tagged.append(p.name)
+        self.assertEqual(tagged, [])
 
 
 class Checkout(unittest.TestCase):

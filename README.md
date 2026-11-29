@@ -12,7 +12,7 @@ remote sensing, and water resources. Built with Jekyll on the
 | `_config.yml` | Name, sidebar details and links |
 | `_data/navigation.yml` | Top menu |
 | `_data/journey.yml`, `_data/hobbies.yml` | Photo lists |
-| `images/` | Headshot, banner and gallery photos |
+| `images/` | `profile.jpg` (profile picture), `avatar.png` (browser tab icon), banner and gallery photos |
 | `assets/Raymond_Xu_CV.pdf` | CV linked in the sidebar |
 | `_sass/_custom.scss` | Banner, sidebar and photo grid styles |
 | `_includes/`, `_layouts/`, `_sass/`, `assets/` | Theme files |
@@ -36,17 +36,21 @@ location and other metadata. Never commit a photo straight from a camera or phon
 python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/field-2026.jpg
 ```
 
-Then add an entry to `_data/journey.yml` or `_data/hobbies.yml`. The tool needs
+Then add an entry to `_data/journey.yml` or `_data/hobbies.yml`. Each photo can
+have a `caption` and a short `description`. The tool needs
 Pillow (`pip install pillow`). Convert iPhone `.heic` files first:
 `sips -s format jpeg photo.heic --out photo.jpg`.
 
-**Replace the headshot or banner:** prepare your photo to a temporary `.jpg`, then
-save it over `images/banner.jpg` (a wide photo; the top and bottom are cropped).
-For the headshot, use a square photo, save it as `images/avatar.jpg` and set
-`avatar: avatar.jpg` in `_config.yml`.
+**Replace the profile picture:** crop your photo square, then save it over
+`images/profile.jpg`:
+`python3 tools/prepare_photo.py ~/Pictures/headshot.jpg images/profile.jpg`.
+The browser tab icon is a separate file, `images/avatar.png`.
 
-**Replace placeholders:** the headshot, banner, Journey and Hobbies photos and
-text are all placeholders until you change them.
+**Replace the banner:** prepare your photo and save it over `images/banner.jpg`
+(a wide photo; the top and bottom are cropped).
+
+**Replace placeholders:** the Hobbies photos and text are placeholders until you
+change them.
 
 ## Preview and check
 
@@ -63,7 +67,7 @@ Restart the preview after editing `_config.yml`. Some editors' changes are not
 picked up inside Docker; restart the preview if a change does not appear.
 
 `tests/check_site.py` compares the site with the original one-page version and
-expects the placeholder photo counts. Update it when you deliberately remove or
+expects six Hobbies photos. Update it when you deliberately remove or
 reword that content.
 
 ## Publishing

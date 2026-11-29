@@ -3,76 +3,54 @@ permalink: /research/
 title: "Research Projects"
 ---
 
-**Machine Learning x Civil Engineering**
+## Slow-moving Landslide InSAR Detection Engine (SLIDE): Automated InSAR Screening for Slow-moving Landslide Detection
 
-Six active and completed projects. Each one starts from a problem an engineer or operator actually has, and ends with a model that runs at the scale the problem occurs at.
+*Remote sensing · Computer vision · Data Science · Machine Learning* \| 2026 – Present
 
-## Slow-moving Landslide InSAR Detection Engine (SLIDE)
+Slow-moving landslides threaten transportation corridors, pipelines, and communities across Western Canada, contributing to landslide-related costs of up to $450 million annually, yet the terrain most at risk is remote and largely unmonitored by ground-based methods. SLIDE is a modular, automated workflow that converts satellite Interferometric Synthetic Aperture Radar (InSAR) ground-displacement measurements into actionable landslide detections at regional scale.
 
-*Remote sensing · Computer vision* — Flagship · Ongoing
+The workflow proceeds in three stages: candidate generation from InSAR displacement data using fixed thresholding, statistical outlier detection, and image-processing techniques; contextualisation of each candidate against terrain semantics (slope, aspect, and curvature derived from a digital elevation model) to separate genuine slope movement from noise; and screening and verification against a reference inventory of known landslides. Performance is quantified using accuracy, precision, recall, and F1-score.
 
-Slow-moving landslides creep for years before they fail, and the terrain most at risk is remote and unmonitored. Satellite radar sees the movement — but a single regional dataset holds **millions of measurement points**, far past what anyone can screen by hand.
+Applied to a pilot study area in the Thompson River Valley, British Columbia, the workflow achieved high accuracy and recall within a regional dataset containing millions of individual measurement points. This is the first automated InSAR-based landslide detection workflow developed and validated for Canadian conditions; existing tools have been developed and validated only in Europe and China.
 
-SLIDE converts InSAR ground-displacement data into ranked landslide detections. The Stage I of the SLIDE development entails building a heuristic baseline that can be compared against by future development of machine learning module. The heuristic module works in three stages: candidate generation with three optional strategies: fixed thresholding, statistical outlier detection, or image-processing techniques; verify these candidates by contextualisation against terrain attributes derived from a digital elevation model, such as slope, aspect, curvature.
+Industry collaboration with BGC Engineering Inc., Enbridge Pipelines Ltd · GeoQuebec 2026 conference paper · Geohazards Connection Conference 2026 presentation · journal manuscript under review · **Falling Walls Lab Edmonton 2026 finalist** (1 of 13)
 
-**Methods:** InSAR · Image processing · Spatial statistics · DEM terrain analysis · Python
+## BeaverSeek: Beaver Pond Identification and Monitoring with Remote Sensing Imageries
 
-Thompson River Valley, BC · with **BGC Engineering Inc.** · Mitacs Accelerate ($50k, 2026–27) · GeoQuebec 2026 paper · journal manuscript under review · **Falling Walls Lab Edmonton 2026 finalist** (1 of 13)
+*Remote Sensing · Data Science · Machine Learning* \| 2026 – Present
 
-## Beaver dam & pond detection along rail corridors
+Ponded water behind beaver dams is an under-recognised but costly cause of railway track flooding and washouts. Operators currently locate and monitor dams through helicopter overflights and ground surveys, which are expensive, intermittent, and difficult to scale.
 
-*Deep learning · Earth observation* — Ongoing
+This project assembles and manually verifies a beaver dam dataset from optical satellite imagery across North America, and develops a machine learning based framework that identifies beaver ponds, monitors their extent over time and classifies their hazard risk to adjacent infrastructure. Principal methodological challenges are imagery resolution compatibility with beaver dam dimensions, high temporal variability of dam features, and discrimination between beaver ponds and natural ponded water.
 
-Water ponded behind beaver dams washes out track and floods rail corridors. Operators currently find them with helicopter overflights and ground surveys — expensive, intermittent, and impossible to scale.
 
-I am assembling and manually verifying a continent-scale beaver dam dataset from optical satellite imagery, training models to identify dams automatically, and building a separate monitoring framework that tracks pond extent through time and classifies hazard risk to adjacent infrastructure. The hard parts are imagery resolution versus dam size, high temporal variability, and telling beaver ponds apart from natural ponded water.
+Industry collaboration with Canadian National Railway, Canadian Pacific Kansas City Railway and Transport Canada · 
 
-**Methods:** CNNs · Semantic segmentation · Optical imagery · Change detection · Dataset curation
+## Bayesian Inference for Rock Scour Parameter Calibration with Machine Learning
 
-With engineers at **Canadian National Railway** and **Canadian Pacific Kansas City** · tested along active corridors
+*Bayesian inference · Machine Learning Surrogates · Active Learning · Uncertainty Quantification* \| 2026 – Present
 
-## Bayesian calibration of rock scour parameters
+Rock scour prediction depends on parameters that cannot be measured directly and are only weakly identified by the observations available, so a deterministic calibrated value can misrepresent what is actually known. This work utilises the Bayesian Markov Chain Monte Carlo (MCMC) algorithm to infer probable distribution of parameters and evaluate relations between rock materials, propagating observational and model uncertainty into the parameter posterior.
 
-*Bayesian inference · Surrogate modelling* — Collaborative
+Each forward evaluation of the physical scour model can be computationally expensive to embed directly within a sampling algorithm in MCMC. Machine learning models are used as surrogates for the physics-based simulation models to reduce computation cost and ultimately render full posterior sampling tractable.
 
-Rock scour models depend on parameters that cannot be measured directly and are only weakly identified by the observations available — the honest answer is a posterior distribution, not a single calibrated value.
+Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th ICOLD Annual Meeting
 
-This work frames parameter estimation as Bayesian inference, propagating observational and model uncertainty into the parameters themselves rather than hiding it in a deterministic fit. Because each forward evaluation of the physical model is far too expensive to run inside a sampler, a **machine learning surrogate** stands in for it, making full posterior sampling computationally tractable.
+## Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting
 
-**Methods:** Bayesian inference · MCMC · Surrogate models · Uncertainty quantification · Parameter calibration
+*Deep learning · Hydrology · * \| 2024 – 2025
 
-## Wildfire occurrence prediction in Alberta
+Accurate streamflow forecasting in snowmelt-dominated headwaters is critical for flood mitigation, reservoir operations, and water resource management, yet remains challenging due to non-linear interactions among snowmelt dynamics, meteorological forcing, and watershed hydrology. This study evaluates Long Short-Term Memory (LSTM) models for daily streamflow prediction in three watersheds of southwestern Alberta and systematically examines the sensitivity of model performance to key configuration decisions including timestep selection, feature engineering, seasonal period, adjacent gauge inclusion, weather forecasting, and attention mechanisms.
 
-*Classification · Model evaluation* — Completed
+Results demonstrate high predictive accuracy of up to 0.98 NSE for typical daily streamflow when the models are optimally configured. However, all models substantially underpredicted a 1995 extreme flood event by 44–78%, reflecting the inherent challenge of predicting rare events with imbalanced training data. The extreme-event underprediction was found to be masked by aggregate evaluation metrics over a typical flow period, necessitating a separate evaluation with the extreme event in LSTM performance evaluation. These findings provide guidance for configuring LSTM models for small watersheds and highlight data augmentation and uncertainty quantification as future directions for improving extreme event predictions.
 
-Predicting where and when wildfires ignite across a province is a badly imbalanced, spatially structured classification problem — and one where the choice of evaluation metric quietly decides which model looks best.
 
-A cross-disciplinary project with mechanical engineering graduate students, comparing machine learning algorithms for Alberta wildfire occurrence and systematically evaluating their performance rather than reporting a single headline score. Presented at **Upperbound 2024**, Alberta's AI conference.
+Presented at CWRA 2025 National Conference · Journal manuscript [published](https://www.mdpi.com/2306-5338/13/11/302?utm_source=researchgate.net&utm_medium=article)
 
-**Methods:** Ensemble methods · Class imbalance · Feature analysis · Cross-validation · scikit-learn
+## Machine Learning Prediction of Wildfire Occurrence in Alberta
 
-Upperbound 2024, Edmonton · multidisciplinary team
+*Classification · Machine Learning  · Data Science · Wildfire* \| 2024
 
-## Systematic evaluation of LSTMs for streamflow forecasting
+Wildfire occurrence prediction is a severely class-imbalanced, spatially structured classification problem in which the choice of evaluation metric materially determines which model appears to perform best. This collaborative project, developed with mechanical engineering graduate students and extended beyond its originating coursework, compared machine learning algorithms for Alberta wildfire occurrence prediction and evaluated their performance systematically rather than reporting a single aggregate score.
 
-*Deep learning · Time series* — Published
-
-The literature keeps proposing new architectures for rainfall–runoff modelling. My M.Eng. research asked a less fashionable question: in snowmelt-dominated headwater watersheds, how much of the performance actually comes from the architecture — and how much from configuration?
-
-I designed and implemented multi-input LSTM architectures, ensemble frameworks, hybrid LSTM–XGBoost models, and uncertainty-aware forecasting systems, then compared them under a controlled protocol with log-transformation correction, deliberate feature engineering, uncertainty decomposition, and refined scaling strategies. The finding is in the title of the manuscript: *Configuration Over Architecture*.
-
-**Methods:** LSTM · XGBoost · Ensembles · Uncertainty decomposition · PyTorch · Hydrology
-
-Oldman Reservoir Basin, southwestern Alberta · CWRA 2025 National Conference · [Published](https://www.researchgate.net/publication/417857049_Configuration_over_Architecture_Deep_Learning_Models_for_Daily_Streamflow_Forecasting_in_Snowmelt-Dominated_Watersheds_of_Southwestern_Alberta)
-
-## Cross-lingual knowledge graph for tailings & mine waste
-
-*NLP · Knowledge graphs* — Ongoing
-
-Decades of geotechnical knowledge sit in unstructured technical reports written in several languages, effectively unqueryable.
-
-A human-centred information extraction pipeline that builds a domain-specific, multilingual knowledge graph for geotechnical engineering — open information extraction over technical text, entity and relation normalisation across languages, and expert-in-the-loop verification where automated extraction is not trustworthy enough to stand alone.
-
-**Methods:** Open IE · Hugging Face · Transformers · Multilingual NLP · Knowledge graphs
-
-Tailings and Mine Waste 2026, Colorado · abstract accepted
+Presented at [Upperbound 2024](https://www.researchgate.net/publication/400119760_Machine_Learning_Algorithms_for_Alberta_Wildfire_Occurrence_Prediction_and_Performance_Evaluation#fullTextFileContent), Alberta's artificial intelligence conference, Edmonton

@@ -1,15 +1,49 @@
-# Photos on the Journey page, in order. To add one, run
+# Photos on the Journey page, shown in this order. Type between the quotes;
+# anything left empty ("") is not shown.
+#   date:        for example "May 2026"
+#   caption:     short title in bold type next to the date
+#   description: one or two sentences under the photo
+# To add a photo, run
 #   python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/name.jpg
-# then add an entry here.
-- file: placeholder-1.jpg
-  date: "Date"
-  caption: "Photo placeholder 1"
-- file: placeholder-2.jpg
-  date: "Date"
-  caption: "Photo placeholder 2"
-- file: placeholder-3.jpg
-  date: "Date"
-  caption: "Photo placeholder 3"
-- file: placeholder-4.jpg
-  date: "Date"
-  caption: "Photo placeholder 4"
+# then copy an entry below.
+
+- file: photo-1.jpg
+  date: "April 2026"
+  caption: "Falling Wall Lab Edmonton"
+  description: "honoured to be selected to be one of 13 finalists!"
+
+- file: photo-2.jpg
+  date: "September 2026"
+  caption: "CGS Graduate Student Competition"
+  description: "our U of A team achieved first place in the competition"
+
+- file: photo-3.jpg
+  date: "Nov 2026"
+  caption: "ML x Civil Engineering Presentation"
+  description: "had a great pleasure to present my work with ML for the past years to fellow grad students!"
+
+- file: photo-4.jpg
+  date: "August 2026"
+  caption: "Faculty of Engineering Graduate Research Symposium"
+  description: ""
+
+- file: photo-5.jpg
+  date: "April 2026"
+  caption: "TAing for the capstone course"
+  description: "had a great honour to learn and help teaching undergrad students!"
+
+- file: photo-6.jpg
+  date: "September 2026"
+  caption: "Geopardy Competition"
+  description: "Team U of A once again crowned the championship! Wooo Wooo"
+
+- file: photo-7.jpg
+  date: "June 2026"
+  caption: "Civil Engineering Knowledge Graph"
+  description: "a bunch of grad students gathered together to help building a multilingual, civil engineering knowledge graph"
+ 
+- file: photo-8.jpg
+  date: "May 2026"
+  caption: "UpperBound Conference 2026"
+  description: ""
+ 

@@ -1,22 +1,19 @@
 ---
 permalink: /
-title: "Raymond Xu"
+title: "About Me"
 ---
 
-I build **machine learning systems** that turn satellite, climate, and sensor data into decisions engineers can actually act on — landslide detection, flood forecasting, and infrastructure risk across Western Canada.
+Hello/Hola/嗨/やっほ!
 
-I am a full-time M.Sc. student at the **University of Alberta** supervised by Dr. Renato Macciotta and a professional engineer licensed in both Canada and the United States with five years of industry practice. My research focuses on automating geohazard detections from remote sensing data (SAR and optical imageries) with machine learning and computer vision techniques.
+Welcome to my page! I am a graduate researcher at the University of Alberta (U of A). 
 
-I am a coding enthusiast passionate about finding hidden trends in data and unleashing its full potential. I spent years making learning and applying engineering practices from data that was variable, incomplete, and noisy. My research work sits at the point where **artificial intelligence** meets real physical systems, and it is judged by whether a practitioner would deploy it, not by whether it tops a benchmark.
+As a machine learning enthusiasts/mathematics nerd, I love to code and build machine learning enabled systems that automate manual processes and improve productivity. Currently, I am chasing the passion for ML and working under Dr. Renato Macciotta as a M.Sc student on two AI projects: 1) harvesting great potentials of remote sensing data by establishing automated ML assisted systems that process remote sensing data for geohazard identification and monitoring, 2) developing a hybrid ML-physcial simulation strategy for running Bayesian Markov chain Monte Carlo (MCMC) algorithm for calibration of material property parameters. Before the M.Sc, I had tried applying ML in engineering practices through several projects at the university (see project page for more details!). I am very grateful for the opportunities that the U of A has provided me and it is indeed the experience that I have learnt here at the U of A has shaped me into a competent ML researcher! 
 
-- M.Sc. Civil Engineering · AI / ML focus
-- P.Eng. · Alberta
-- PE · Nevada, USA
-- GPA 3.96 / 4.00
+Beyond research, I am a young entrepreneurial enthusiast who is an active member of the Edmonton tech entrepreneurial community. In Summer 2026, I was chosen to participate in the Edmonton Unlimited Founders program that provides trainings and coaching for aspiring entrepreneurs who have a start-up idea and would like to validate it. My start-up idea was about providing a socratic tutor to students to help improve learning and topic comprehension through conversations that invoke critical thinking. The tutor is powered by large language models that are anchored in a knowledge graph. Through this founder program, I conducted market research, refined the proposed product, and validated the start-up value proposition with customer feedback and peer review.
 
-## Collaboration
+Additionally, I contribute to both building and strengthening the STEM community in Edmonton through multiple volunteering positions. As the Networking Chair of ENGGYAC from 2023 to 2025, I led a five-person team that ran the Beers and Engineers series with about 80 annual attendees, and launched the Connect podcast tailored for young professionals in the industry. In 2026, I was honoured to be selected as a graduate student representative on the Engineering Coordinating Committee (ECC) and the Faculty of Engineering Council (FEC) at the U of A. At the ECC and FEC, I have voiced students’ opinions concerns on their behalf and have relayed information back to them. These roles taught me the importance of dialogue and mutual respect for building a coherent, progressive community and innovation.
 
-I am interested in collaborations on applied machine learning for earth observation, geohazards, hydrology, and infrastructure risk — and in research or industry roles where models have to survive contact with real operational constraints.
+As my M.Sc. journey is concluding soon, I am currently looking for a **PhD opportunity in robotics and reinforcement learning**. 
 
 ## Education
 
@@ -24,7 +21,7 @@ I am interested in collaborations on applied machine learning for earth observat
 
 Jan 2026 – Jul 2027 (expected)
 
-University of Alberta · GPA 3.96 / 4.00
+University of Alberta · GPA 3.95 / 4.00
 
 Supervised by Dr. Renato Macciotta. Graduate Entrance Scholarship; Amii *AI for Earth* Program Scholarship.
 

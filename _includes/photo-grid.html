@@ -1,11 +1,11 @@
 {% include base_path %}
 {% if include.photos and include.photos.size > 0 %}
-<div class="photo-grid">
+<div class="photo-grid photo-grid--{{ include.folder }}">
 {% for photo in include.photos %}
 {% capture src %}{{ base_path }}/images/{{ include.folder }}/{{ photo.file }}{% endcapture %}
 <figure>
-<a href="{{ src }}"><img src="{{ src }}" alt="{{ photo.caption | escape }}" loading="lazy"></a>
-<figcaption>{% if photo.date %}<strong>{{ photo.date }}</strong> · {% endif %}{{ photo.caption }}</figcaption>
+<a href="{{ src }}"><img src="{{ src }}" alt="{{ photo.caption | default: photo.description | default: 'Photo' | escape }}" loading="lazy"></a>
+<figcaption>{% if photo.date and photo.date != "" %}<strong>{{ photo.date }}</strong>{% if photo.caption and photo.caption != "" %} · {% endif %}{% endif %}{{ photo.caption }}{% if photo.description and photo.description != "" %}<span class="photo-description">{{ photo.description }}</span>{% endif %}</figcaption>
 </figure>
 {% endfor %}
 </div>
