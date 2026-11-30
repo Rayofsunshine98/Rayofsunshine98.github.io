@@ -237,7 +237,16 @@ class Sidebar(unittest.TestCase):
             self.assertEqual(re.sub(r"<[^>]+>", "", inner).strip(), "")
             label = re.search(r'aria-label="([^"]+)"', attrs)
             names.append(label.group(1) if label else None)
-        self.assertEqual(names, ["Email", "CV", "GitHub", "LinkedIn"])
+        self.assertEqual(names, ["Email", "CV", "ResearchGate", "GitHub", "LinkedIn"])
+
+    def test_cv_and_researchgate_icons(self):
+        body = page("/").split('class="author__urls ', 1)[1].split("</ul>", 1)[0]
+        links = {label: (href, inner) for href, label, inner in re.findall(
+            r'<a href="([^"]*)" aria-label="([^"]+)"[^>]*>(.*?)</a>', body, re.S)}
+        self.assertIn("ai-cv ", links["CV"][1])
+        self.assertIn("fa-researchgate", links["ResearchGate"][1])
+        self.assertEqual(links["ResearchGate"][0],
+                         "https://www.researchgate.net/profile/Raymond_Xu9")
 
 
 class Banner(unittest.TestCase):

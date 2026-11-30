@@ -38,6 +38,12 @@
       font-size: $type-size-4;
     }
   }
+
+  /* The "CV" letters are drawn smaller than the other icons */
+  .ai-cv {
+    font-size: 1.35em;
+    vertical-align: -0.08em;
+  }
 }
 
 /* Photo grid on the Photos page */

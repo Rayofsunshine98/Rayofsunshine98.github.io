@@ -12,12 +12,13 @@ repository: "Rayofsunshine98/Rayofsunshine98.github.io"
 author:
   avatar: "profile.jpg"
   name: "Raymond Xu"
-  bio: "M.Sc. Student @ the University of Alberta,<br>Civil/Machine Learning Engineer,<br>P.E. (Nevada) & P.Eng. (Alberta)"
+  bio: "M.Sc. Student <br>@ the University of Alberta<br>Civil/ML Engineer,<br>P.E. (Nevada) & P.Eng. (Alberta)"
   location: "Edmonton, Alberta, Canada"
   email: "raymond.xu@ualberta.ca"
   github: "Rayofsunshine98"
   linkedin: "raymond-x-30591a17b"
   cv: "/assets/Raymond_Xu_CV.pdf"
+  researchgate: "https://www.researchgate.net/profile/Raymond_Xu9"
 
 include:
   - _pages

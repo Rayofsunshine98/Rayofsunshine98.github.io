@@ -37,7 +37,7 @@
         <li class="author__icon"><a href="mailto:{{ author.email }}" aria-label="Email" title="Email"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if author.cv %}
-        <li class="author__icon"><a href="{{ base_path }}{{ author.cv }}" aria-label="CV" title="CV"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i></a></li>
+        <li class="author__icon"><a href="{{ base_path }}{{ author.cv }}" aria-label="CV" title="CV"><i class="ai ai-cv ai-fw" aria-hidden="true"></i></a></li>
       {% endif %}
 
       <!-- Font Awesome and Academicons icons / Academic websites -->
@@ -60,7 +60,7 @@
         <li><a href="{{ author.pubmed }}"><i class="ai ai-pubmed ai-fw icon-pad-right"></i>PubMed</a></li>
       {% endif %}                        
       {% if author.researchgate %}
-        <li><a href="{{ author.researchgate }}"><i class="fab fa-fw fa-researchgate icon-pad-right" aria-hidden="true"></i>ResearchGate</a></li>
+        <li class="author__icon"><a href="{{ author.researchgate }}" aria-label="ResearchGate" title="ResearchGate"><i class="fab fa-fw fa-researchgate" aria-hidden="true"></i></a></li>
       {% endif %}
       {% if author.scopus %}
         <li><a href="{{ author.scopus }}"><i class="ai ai-scopus icon-pad-right"></i>Scopus</a></li>
