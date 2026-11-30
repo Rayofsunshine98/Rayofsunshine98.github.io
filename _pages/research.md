@@ -24,7 +24,7 @@ Ponded water behind beaver dams is an under-recognised but costly cause of railw
 This project assembles and manually verifies a beaver dam dataset from optical satellite imagery across North America, and develops a machine learning based framework that identifies beaver ponds, monitors their extent over time and classifies their hazard risk to adjacent infrastructure. Principal methodological challenges are imagery resolution compatibility with beaver dam dimensions, high temporal variability of dam features, and discrimination between beaver ponds and natural ponded water.
 
 
-Industry collaboration with Canadian National Railway, Canadian Pacific Kansas City Railway and Transport Canada · 
+Industry collaboration with Canadian National Railway, Canadian Pacific Kansas City Railway and Transport Canada
 
 ## Bayesian Inference for Rock Scour Parameter Calibration with Machine Learning
 

@@ -3,7 +3,7 @@ permalink: /talks/
 title: "Talks"
 ---
 
-- ML x Civil Engineering. *Geotechnical Graduate Seminar, University of Alberta, Edmonton, AB, 2026.*
+- ML x Civil Engineering. *Geotechnical Graduate Seminar, University of Alberta, Edmonton, AB, 2026.* [Presentation slides](https://lnkd.in/p/gABgnwGk)
 - Slow-moving Landslide InSAR Detection Engine (SLIDE): Automating InSAR data processing for slow-moving landslide detection with a heuristic workflow. *GeoQuebec, the 79th Canadian Geotechnical Society Conference, Quebec City, QC, 2026.*
 - Slow-moving Landslide InSAR Detection Engine (SLIDE): Automating InSAR data processing for slow-moving landslide detection with a heuristic workflow. *The Geotechnical Connection Conference, Online, 2026.*
 - Case Studies of Recent Civil/Geotechnical Highlights in Asia: Singapore Thomson East-coast Line at Marina Bay. *UAlberta Geotechnical Seminar, Edmonton, AB, 2025.*
