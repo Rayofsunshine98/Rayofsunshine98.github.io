@@ -7,11 +7,11 @@ Hello/Hola/嗨/やっほ!
 
 Welcome to my page! I am a graduate researcher at the University of Alberta (U of A). 
 
-As a machine learning enthusiasts/mathematics nerd, I love to code and build machine learning enabled systems that automate manual processes and improve productivity. Currently, I am chasing the passion for ML and working under Dr. Renato Macciotta as a M.Sc student on two AI projects:
+As a machine learning enthusiasts/mathematics nerd, I love to code and build machine learning enabled systems that automate manual processes and improve productivity. Currently, I am chasing the passion for ML and working under [Dr. Renato Macciotta](https://apps.ualberta.ca/directory/person/macciott) as a M.Sc student on two AI projects:
 
 -1. Harvesting great potentials of remote sensing data by establishing automated ML assisted systems that process remote sensing data for geohazard identification and monitoring.
 
--2. Developing a hybrid ML-physcial simulation strategy for running Bayesian Markov chain Monte Carlo (MCMC) algorithm for calibration of material property parameters.
+-2. Developing a hybrid ML-physcical simulation strategy for running Bayesian Markov chain Monte Carlo (MCMC) algorithm for calibration of material property parameters.
 
 Before the M.Sc, I had tried applying ML in engineering practices through several projects at the university (see project page for more details!). I am very grateful for the opportunities that the U of A has provided me and it is indeed the experience that I have learnt here at the U of A has shaped me into a competent ML researcher! 
 

@@ -13,7 +13,7 @@ The workflow proceeds in three stages: candidate generation from InSAR displacem
 
 Applied to a pilot study area in the Thompson River Valley, British Columbia, the workflow achieved high accuracy and recall within a regional dataset containing millions of individual measurement points. This is the first automated InSAR-based landslide detection workflow developed and validated for Canadian conditions; existing tools have been developed and validated only in Europe and China.
 
-Industry collaboration with BGC Engineering Inc., Enbridge Pipelines Ltd · GeoQuebec 2026 conference paper · Geohazards Connection Conference 2026 presentation · journal manuscript under review · **Falling Walls Lab Edmonton 2026 finalist** (1 of 13)
+Industry collaboration with BGC Engineering Inc., Enbridge Pipelines Ltd · [GeoQuebec 2026 conference paper](https://www.researchgate.net/publication/414503582_Automating_InSAR_Data_Processing_for_Slow-_moving_Landslide_Detection_using_Machine_Learning_-A_update_on_Work_Progress) · Geohazards Connection Conference 2026 presentation · journal manuscript under review · **Falling Walls Lab Edmonton 2026 finalist** [recording](https://www.youtube.com/live/5ufbP1ozouQ)
 
 ## BeaverSeek: Beaver Pond Identification and Monitoring with Remote Sensing Imageries
 
@@ -34,7 +34,7 @@ Rock scour prediction depends on parameters that cannot be measured directly and
 
 Each forward evaluation of the physical scour model can be computationally expensive to embed directly within a sampling algorithm in MCMC. Machine learning models are used as surrogates for the physics-based simulation models to reduce computation cost and ultimately render full posterior sampling tractable.
 
-Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th ICOLD Annual Meeting
+Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th ICOLD Annual Meeting in South Korea
 
 ## Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting
 
