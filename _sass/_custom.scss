@@ -40,7 +40,7 @@
   }
 }
 
-/* Photo grid on the Journey and Hobbies pages */
+/* Photo grid on the Photos page */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -69,8 +69,8 @@
   }
 }
 
-/* Journey page: one photo per row, shown whole and sized to the window */
-.photo-grid--journey {
+/* Photos page: one photo per row, shown whole and sized to the window */
+.photo-grid--photos {
   grid-template-columns: minmax(0, 1fr);
   gap: 2em;
 

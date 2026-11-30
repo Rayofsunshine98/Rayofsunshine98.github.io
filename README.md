@@ -8,10 +8,10 @@ remote sensing, and water resources. Built with Jekyll on the
 
 | Path | Purpose |
 |---|---|
-| `_pages/` | Page text: `about.md` (home), `research.md`, `experience.md`, `publications.md`, `talks.md`, `awards.md`, `journey.md`, `hobbies.md` |
+| `_pages/` | Page text: `about.md` (home), `research.md`, `experience.md`, `publications.md`, `talks.md`, `awards.md`, `photos.md` |
 | `_config.yml` | Name, sidebar details and links |
 | `_data/navigation.yml` | Top menu |
-| `_data/journey.yml`, `_data/hobbies.yml` | Photo lists |
+| `_data/photos.yml` | List for the Photos page (`_pages/photos.md`, files in `images/photos/`) |
 | `images/` | `profile.jpg` (profile picture), `avatar.png` (browser tab icon), banner and gallery photos |
 | `assets/Raymond_Xu_CV.pdf` | CV linked in the sidebar |
 | `_sass/_custom.scss` | Banner, sidebar and photo grid styles |
@@ -33,10 +33,10 @@ its `##` heading to the next one and edit it.
 location and other metadata. Never commit a photo straight from a camera or phone.
 
 ```bash
-python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/field-2026.jpg
+python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/photos/field-2026.jpg
 ```
 
-Then add an entry to `_data/journey.yml` or `_data/hobbies.yml`. Each photo can
+Then add an entry to `_data/photos.yml`. Each photo can
 have a `caption` and a short `description`. The tool needs
 Pillow (`pip install pillow`). Convert iPhone `.heic` files first:
 `sips -s format jpeg photo.heic --out photo.jpg`.
@@ -48,9 +48,6 @@ The browser tab icon is a separate file, `images/avatar.png`.
 
 **Replace the banner:** prepare your photo and save it over `images/banner.jpg`
 (a wide photo; the top and bottom are cropped).
-
-**Replace placeholders:** the Hobbies photos and text are placeholders until you
-change them.
 
 ## Preview and check
 
@@ -66,8 +63,8 @@ python3 tests/test_prepare_photo.py
 Restart the preview after editing `_config.yml`. Some editors' changes are not
 picked up inside Docker; restart the preview if a change does not appear.
 
-`tests/check_site.py` compares the site with the original one-page version and
-expects six Hobbies photos. Update it when you deliberately remove or
+`tests/check_site.py` compares the site with the original one-page version.
+Update it when you deliberately remove or
 reword that content.
 
 ## Publishing

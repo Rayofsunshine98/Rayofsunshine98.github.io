@@ -1,10 +1,10 @@
-# Photos on the Journey page, shown in this order. Type between the quotes;
+# Photos on the Photos page, shown in this order. Type between the quotes;
 # anything left empty ("") is not shown.
 #   date:        for example "May 2026"
 #   caption:     short title in bold type next to the date
 #   description: one or two sentences under the photo
 # To add a photo, run
-#   python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/journey/name.jpg
+#   python3 tools/prepare_photo.py ~/Pictures/photo.jpg images/photos/name.jpg
 # then copy an entry below.
 
 - file: photo-1.jpg

@@ -38,7 +38,7 @@ Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th
 
 ## Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting
 
-*Deep learning · Hydrology · * \| 2024 – 2025
+*Deep learning · Hydrology* \| 2024 – 2025
 
 Accurate streamflow forecasting in snowmelt-dominated headwaters is critical for flood mitigation, reservoir operations, and water resource management, yet remains challenging due to non-linear interactions among snowmelt dynamics, meteorological forcing, and watershed hydrology. This study evaluates Long Short-Term Memory (LSTM) models for daily streamflow prediction in three watersheds of southwestern Alberta and systematically examines the sensitivity of model performance to key configuration decisions including timestep selection, feature engineering, seasonal period, adjacent gauge inclusion, weather forecasting, and attention mechanisms.
 

@@ -14,7 +14,7 @@ SITE = ROOT / "_site"
 SITE_URL = "https://rayofsunshine98.github.io"
 
 MENU = ["/research/", "/experience/", "/publications/", "/talks/", "/awards/",
-        "/journey/", "/hobbies/"]
+        "/photos/"]
 PAGES = ["/"] + MENU
 
 # Old blocks that may be missing from the new site, keyed by a normalized
@@ -203,6 +203,21 @@ class Resume(unittest.TestCase):
             "Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting",
             "Machine Learning Prediction of Wildfire Occurrence in Alberta"]])
 
+    def test_awards_match_ccv_newest_first(self):
+        body = content("/awards/")
+        self.assertEqual(body.count("<li>"), 12)
+        expected = ["Graduate Student Design Competition Champion", "GeoPardy Champion",
+                    "Falling Walls Lab Edmonton 2026 Finalist", "AI for Earth Program Scholarship",
+                    "Graduate Entrance Scholarship", "with Distinction",
+                    "Civil Geotechnical Capstone Design", "Research Award",
+                    "Karel Puffer Civil Engineering Award",
+                    "University of Alberta Undergraduate Scholarship",
+                    "Undergraduate Academic Excellence Award", "First-Class Standing"]
+        items = [norm(i) for i in re.findall(r"<li>(.*?)</li>", body, re.S)]
+        for name, item in zip(expected, items):
+            self.assertIn(norm(name), item)
+        self.assertNotIn("$", body)
+
     def test_talks_match_resume(self):
         body = content("/talks/")
         self.assertEqual(body.count("<li>"), 8)
@@ -258,22 +273,22 @@ def refs(url):
 
 class Galleries(unittest.TestCase):
     def test_galleries(self):
-        found = [s for s in refs("/hobbies/").images if "/images/hobbies/" in s]
-        self.assertEqual(len(found), 6)
-        self.assertIn(norm("My Academic Journey"), text("/journey/"))
+        self.assertIn('<h1 class="page__title" itemprop="headline">Photos</h1>', page("/photos/"))
+        self.assertIn(f'<a href="{SITE_URL}/photos/">Photos</a>', page("/"))
+        self.assertFalse((SITE / "journey").exists())
 
-    def test_journey_lists_every_photo_in_the_folder(self):
-        data = (ROOT / "_data/journey.yml").read_text(encoding="utf-8")
+    def test_photos_page_lists_every_photo_in_the_folder(self):
+        data = (ROOT / "_data/photos.yml").read_text(encoding="utf-8")
         listed = re.findall(r"^- file: (\S+)", data, re.M)
-        on_disk = sorted(p.name for p in (ROOT / "images/journey").glob("*.jpg"))
+        on_disk = sorted(p.name for p in (ROOT / "images/photos").glob("*.jpg"))
         self.assertEqual(sorted(listed), on_disk)
-        shown = [s.rsplit("/", 1)[1] for s in refs("/journey/").images
-                 if "/images/journey/" in s]
+        shown = [s.rsplit("/", 1)[1] for s in refs("/photos/").images
+                 if "/images/photos/" in s]
         self.assertEqual(shown, listed)
         self.assertEqual(len(re.findall(r"^  description:", data, re.M)), len(listed))
 
     def test_empty_photo_fields_leave_no_stray_marks(self):
-        body = page("/journey/")
+        body = page("/photos/")
         self.assertNotIn("<strong></strong>", body)
         self.assertNotIn('<span class="photo-description"></span>', body)
 
@@ -312,6 +327,14 @@ class Privacy(unittest.TestCase):
                     if image.getexif():
                         tagged.append(p.name)
         self.assertEqual(tagged, [])
+
+
+class Removed(unittest.TestCase):
+    def test_hobbies_page_is_gone(self):
+        self.assertFalse((SITE / "hobbies").exists())
+        self.assertFalse((SITE / "images/hobbies").exists())
+        for url in PAGES:
+            self.assertNotIn("/hobbies/", page(url), url)
 
 
 class Checkout(unittest.TestCase):

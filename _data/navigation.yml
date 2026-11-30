@@ -10,7 +10,5 @@ main:
     url: /talks/
   - title: "Awards"
     url: /awards/
-  - title: "Journey"
-    url: /journey/
-  - title: "Hobbies"
-    url: /hobbies/
+  - title: "Photos"
+    url: /photos/

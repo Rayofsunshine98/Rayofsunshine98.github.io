@@ -11,7 +11,7 @@ My name appears in **bold**.
 - **Xu, R.**, Sharifi, S., Macciotta, R., Engelbrecht, J. (2026). SLIDE-H: Automating InSAR-derived Displacement Data Processing for Landslide Detection using A Heuristic Approach. Submitted to *Remote Sensing of Environment* (under journal review).
 - Ji, B., **Xu, R.**, Macciotta, R., Adeeb, S. (2026). Automated Digital Twin Framework Integrating InSAR-Based Landslide Monitoring and Pipeline Integrity Assessment. In preparation for *Automation in Construction* (internal review in progress)
 
-## Conference Papers
+## Peer-reviewed Conference Papers
 
 - **Xu, R.**, George, M.F., Annandale, W.G., Macciotta, R. (2026). Calibrating Rock Scour Rate Parameters using Bayesian Markov Chain Monte Carlo. *The 95th ICOLD Annual Meeting, Daejeon, South Korea.* Abstract accepted.
 - **Xu, R.**, Macciotta, R., Engelbrecht, J. (2026). Automating InSAR Data Processing for Slow-moving Landslide Detection Using Machine Learning: A Progress Update. *Proc. GeoQuebec 2026, Quebec City, Canada.*
