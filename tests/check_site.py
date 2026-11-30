@@ -329,6 +329,22 @@ class Privacy(unittest.TestCase):
         self.assertEqual(tagged, [])
 
 
+class Markup(unittest.TestCase):
+    def test_no_list_or_heading_marks_shown_as_text(self):
+        for url in PAGES:
+            for block in re.findall(r"<p>(.*?)</p>", content(url), re.S):
+                self.assertNotRegex(block, r"(^|\n)\s*(#{2,}|-(?=\w))", url)
+
+    def test_about_and_experience_lists(self):
+        def items(kind, url):
+            return [b.count("<li>") for b in
+                    re.findall(rf"<{kind}>(.*?)</{kind}>", content(url), re.S)]
+
+        self.assertEqual(items("ol", "/"), [2])
+        self.assertEqual(items("ul", "/experience/"), [2, 4, 2, 2, 1])
+        self.assertEqual(len(re.findall(r"<h3[ >]", content("/experience/"))), 8)
+
+
 class Removed(unittest.TestCase):
     def test_hobbies_page_is_gone(self):
         self.assertFalse((SITE / "hobbies").exists())
