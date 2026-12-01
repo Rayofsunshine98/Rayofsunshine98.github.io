@@ -5,7 +5,7 @@ title: "Research Projects"
 
 ## Slow-moving Landslide InSAR Detection Engine (SLIDE): Automated InSAR Screening for Slow-moving Landslide Detection
 
-*Remote sensing · Computer vision · Data Science · Machine Learning* \| 2026 – Present
+*Remote Sensing · Computer Vision · Data Science · Machine Learning* \| 2026 – Present
 
 Slow-moving landslides threaten transportation corridors, pipelines, and communities across Western Canada, contributing to landslide-related costs of up to $450 million annually, yet the terrain most at risk is remote and largely unmonitored by ground-based methods. SLIDE is a modular, automated workflow that converts satellite Interferometric Synthetic Aperture Radar (InSAR) ground-displacement measurements into actionable landslide detections at regional scale.
 
@@ -23,12 +23,14 @@ Ponded water behind beaver dams is an under-recognised but costly cause of railw
 
 This project assembles and manually verifies a beaver dam dataset from optical satellite imagery across North America, and develops a machine learning based framework that identifies beaver ponds, monitors their extent over time and classifies their hazard risk to adjacent infrastructure. Principal methodological challenges are imagery resolution compatibility with beaver dam dimensions, high temporal variability of dam features, and discrimination between beaver ponds and natural ponded water.
 
+A short summary here: [link](https://youtu.be/RQXVDBImYUg)
+
 
 Industry collaboration with Canadian National Railway, Canadian Pacific Kansas City Railway and Transport Canada
 
 ## Bayesian Inference for Rock Scour Parameter Calibration with Machine Learning
 
-*Bayesian inference · Machine Learning Surrogates · Active Learning · Uncertainty Quantification* \| 2026 – Present
+*Bayesian Inference · Machine Learning · Active Learning · Uncertainty Quantification* \| 2026 – Present
 
 Rock scour prediction depends on parameters that cannot be measured directly and are only weakly identified by the observations available, so a deterministic calibrated value can misrepresent what is actually known. This work utilises the Bayesian Markov Chain Monte Carlo (MCMC) algorithm to infer probable distribution of parameters and evaluate relations between rock materials, propagating observational and model uncertainty into the parameter posterior.
 
@@ -38,7 +40,7 @@ Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th
 
 ## Systematic Evaluation of LSTM Models for Daily Streamflow Forecasting
 
-*Deep learning · Hydrology* \| 2024 – 2025
+*Deep Learning · Hydrology · Streamflow Forecast* \| 2024 – 2025
 
 Accurate streamflow forecasting in snowmelt-dominated headwaters is critical for flood mitigation, reservoir operations, and water resource management, yet remains challenging due to non-linear interactions among snowmelt dynamics, meteorological forcing, and watershed hydrology. This study evaluates Long Short-Term Memory (LSTM) models for daily streamflow prediction in three watersheds of southwestern Alberta and systematically examines the sensitivity of model performance to key configuration decisions including timestep selection, feature engineering, seasonal period, adjacent gauge inclusion, weather forecasting, and attention mechanisms.
 
