@@ -42,14 +42,14 @@ also involves maintaining a consistent brand voice across communication channels
 supporting outreach efforts to strengthen community involvement and visibility.
 
 ### Networking Subcouncil Chair at  Engineering Alumni Council, 2023–2025
-I currently serve as the Networking Chair of the Engineering Alumni Council (ENGGYAC)
-at the University of Alberta. In this role, I lead a team of five volunteers in planning
+I serveed as the Networking Chair of the Engineering Alumni Council (ENGGYAC)
+at the University of Alberta. In this role, I led a team of five volunteers in planning
 and executing events that foster networking opportunities for engineering alumni
-across the province. Our initiatives include Beers and Engineers, Board Games Night,
+across the province. Our initiatives included Beers and Engineers, Board Games Night,
 and ENGGTALK. Last year, with help of my team, I launched a podcast series titled
 ENGGYAC Connect, which features guests from industry and academia to discuss topics
 that matter to our community. The inaugural episode focused on addressing gender
-inequality in engineering and navigating male-dominated fields. In addition, I facilitate
+inequality in engineering and navigating male-dominated fields. In addition, I facilitated
 collaborations both within ENGGYAC and with external organizations to strengthen
 engagement and community impact.
 
