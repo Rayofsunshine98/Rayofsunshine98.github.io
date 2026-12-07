@@ -3,6 +3,12 @@ permalink: /course-projects/
 title: "Course Projects"
 ---
 
+## Multilingual Knowledge Graph Construction for Civil Engineering
+
+*Natural Language Processing · Knowledge Graph · Entity Recognition · Large Language Model ·  Snorkel* \| CMPUT 656, University of Alberta \| 2026
+
+Knowledge in civil engineering is inherently multilingual, spanning Chinese, Japanese, Portuguese, and English literature. Most existing knowledge graphs (KGs) are either monolingual or domain-agnostic, missing critical insights from non-English technical sources. This paper presents a domain-specific, multilingual knowledge graph (MKG) construction pipeline for tailings and mine waste, designed to extract and align technical entities and relations across four languages without erasing native terminology. The proposed approach combines zero-shot multilingual named entity recognition, weak supervision, transformer-based relation extraction and LLM-based adjudication to construct a unified graph with language-indexed entity registries. Evaluated on domain-specific corpus, GLiNER significantly outperforms a heuristic baseline (F1 0.83 vs. 0.59), Snorkel reduces candidate noise but at a downstream recall cost, and LLM batch size strongly affects adjudication quality (accuracy 0.88 at batch of 5 vs. 0.48 at batch of 100). The resulting MKG contains 508 edges, and a multilingual entity registry covering four languages. This work contributes a practical pipeline for civil engineering-domain KG construction that balances automation and human oversight.
+
 ## Scaled-down Simulation and Analysis of On-site Robotic Fabrication and Construction
 
 *Construction Automation · Robotics · Additive Manufacturing · Human-Robot Collaboration* \| CIV E 709, University of Alberta \| 2023
@@ -10,8 +16,6 @@ title: "Course Projects"
 Remote construction sites in Canada are costly to reach: transporting workers, materials, and prefabricated modules leads to greenhouse gas emissions, logistical challenges, and project delays. On-site robotic fabrication and construction (OSF&C), where mobile robotic platforms assemble raw materials into modules close to the site, is a promising alternative. This project proposes a scaled-down simulation approach to rapidly and cheaply evaluate the feasibility and performance of novel OSF&C methods.
 
 The case study used two UR5e collaborative robots to fabricate a complex bridge structure with a pentagonal cross-section, made of foam beams joined by 3D-printed brackets. The methodology covers the fabrication and stacking procedures, material handling optimisation, robot programming, and human-robot interaction. Additive manufacturing (AM) was used for key connection elements, adding design flexibility and reducing material waste.
-
-Five repeated production runs showed a stable, repeatable process (standard deviation under 8 seconds for every stage), human involvement took only 18 seconds (under 10% of total build time), and the whole simulation cost less than $70 in materials. The results demonstrate the feasibility of AM-enabled on-site robotic construction and the value of scaled-down simulation as a cost-effective evaluation tool.
 
 Presented at the 1st RISE conference in 2024 · Published at the 42nd International Symposium on Automation and Robotics in Construction (ISARC 2025), Montreal · [paper (PDF)](/assets/course-projects/ISARC2025_Onsite_Robotic_Fabrication.pdf)
 

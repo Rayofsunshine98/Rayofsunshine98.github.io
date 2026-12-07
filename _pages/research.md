@@ -23,9 +23,6 @@ Ponded water behind beaver dams is an under-recognised but costly cause of railw
 
 This project assembles and manually verifies a beaver dam dataset from optical satellite imagery across North America, and develops a machine learning based framework that identifies beaver ponds, monitors their extent over time and classifies their hazard risk to adjacent infrastructure. Principal methodological challenges are imagery resolution compatibility with beaver dam dimensions, high temporal variability of dam features, and discrimination between beaver ponds and natural ponded water.
 
-A short summary here: [link](https://youtu.be/RQXVDBImYUg)
-
-
 Industry collaboration with Canadian National Railway, Canadian Pacific Kansas City Railway and Transport Canada
 
 ## Bayesian Inference for Rock Scour Parameter Calibration with Machine Learning
@@ -35,6 +32,8 @@ Industry collaboration with Canadian National Railway, Canadian Pacific Kansas C
 Rock scour prediction depends on parameters that cannot be measured directly and are only weakly identified by the observations available, so a deterministic calibrated value can misrepresent what is actually known. This work utilises the Bayesian Markov Chain Monte Carlo (MCMC) algorithm to infer probable distribution of parameters and evaluate relations between rock materials, propagating observational and model uncertainty into the parameter posterior.
 
 Each forward evaluation of the physical scour model can be computationally expensive to embed directly within a sampling algorithm in MCMC. Machine learning models are used as surrogates for the physics-based simulation models to reduce computation cost and ultimately render full posterior sampling tractable.
+
+A short summary video here: [link](https://youtu.be/RQXVDBImYUg)
 
 Industry collaboration with BGC Engineering Inc · abstract accepted by the 95th ICOLD Annual Meeting in South Korea
 
