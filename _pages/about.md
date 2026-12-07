@@ -22,7 +22,7 @@ Fun fact: I grew up as a third culture kid and LOVE learning different cultures 
 
 ## Education
 
--M.Sc. in Civil Engineering @ University of Alberta · AI / ML focus Jan 2026 – Jul 2027 (expected)
+-M.Sc. in Civil Engineering @ the University of Alberta · AI / ML focus Jan 2026 – Jul 2027 (expected)
 
 -M.Eng. in Civil Engineering @ the University of Alberta · Completed part-time while working full-time · GPA 3.97 / 4.00 ·  Sept 2022 – Apr 2025
 

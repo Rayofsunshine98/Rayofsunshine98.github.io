@@ -3,7 +3,8 @@ permalink: /course-projects/
 title: "Course Projects"
 ---
 
-# Robotics'<br>
+# Robotics
+<br>
 
 ## Scaled-down Simulation and Analysis of On-site Robotic Fabrication and Construction
 
