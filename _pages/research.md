@@ -49,10 +49,14 @@ Results demonstrate high predictive accuracy of up to 0.98 NSE for typical daily
 
 Presented at CWRA 2025 National Conference · Journal manuscript [published](https://www.mdpi.com/2306-5338/13/11/302?utm_source=researchgate.net&utm_medium=article)
 
-## Machine Learning Prediction of Wildfire Occurrence in Alberta
+# Undergraduate Research
 
-*Classification · Machine Learning  · Data Science · Wildfire* \| 2024
 
-Wildfire occurrence prediction is a severely class-imbalanced, spatially structured classification problem in which the choice of evaluation metric materially determines which model appears to perform best. This collaborative project, developed with mechanical engineering graduate students and extended beyond its originating coursework, compared machine learning algorithms for Alberta wildfire occurrence prediction and evaluated their performance systematically rather than reporting a single aggregate score.
+## Impact of Climate Change on the Winter Regime of Albertan Rivers
 
-Presented at [Upperbound 2024](https://www.researchgate.net/publication/400119760_Machine_Learning_Algorithms_for_Alberta_Wildfire_Occurrence_Prediction_and_Performance_Evaluation#fullTextFileContent), Alberta's artificial intelligence conference, Edmonton
+*Data Science ·  Civil Engineering · Climate Change* \| 2021
+
+## Artificial Neural Network Application in Ice-breakup Timing Prediction
+
+*Machine Learning ·  Civil Engineering* \| 2020
+

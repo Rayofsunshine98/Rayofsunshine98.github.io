@@ -2,6 +2,8 @@
 main:
   - title: "Research Projects"
     url: /research/
+  - title: "Course Projects"
+    url: /course-projects/
   - title: "Experience"
     url: /experience/
   - title: "Publications"
