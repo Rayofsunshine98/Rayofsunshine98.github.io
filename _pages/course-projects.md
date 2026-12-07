@@ -3,7 +3,7 @@ permalink: /course-projects/
 title: "Course Projects"
 ---
 
-# Robotics
+# Robotics'<br>
 
 ## Scaled-down Simulation and Analysis of On-site Robotic Fabrication and Construction
 
@@ -21,7 +21,7 @@ The case study used two UR5e collaborative robots to fabricate a complex bridge 
 
 Presented at the 1st RISE conference in 2024 · Published at the 42nd International Symposium on Automation and Robotics in Construction (ISARC 2025), Montreal · [paper (PDF)](/assets/course-projects/ISARC2025_Onsite_Robotic_Fabrication.pdf)
 
-# Artificial Intelligence
+# Artificial Intelligence <br>
 
 ## Multilingual Knowledge Graph Construction for Civil Engineering
 
