@@ -2,7 +2,7 @@
 permalink: /
 title: "Welcome"
 ---
-I am a graduate researcher at the University of Alberta (U of A). As a machine learning enthusiasts/mathematics nerd, I love to code and build machine learning enabled systems that automate manual processes and improve productivity. Currently, I am chasing the passion for ML and working under [Dr. Renato Macciotta](https://apps.ualberta.ca/directory/person/macciott) as a M.Sc student on two main AI quests:
+I am currently a M.Sc. researcher at the University of Alberta (U of A). As a machine learning (ML) enthusiasts/mathematics nerd, I love to code and build ML enabled systems that automate manual processes and improve productivity. Currently, I am chasing the passion for ML and working under [Dr. Renato Macciotta](https://apps.ualberta.ca/directory/person/macciott) on two main AI quests:
 
 -1. Harvesting great potentials of remote sensing data by establishing automated ML assisted systems that process remote sensing data for geohazard identification and monitoring.
 
